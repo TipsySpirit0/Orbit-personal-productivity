@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: SpaceGrotesk;
+  src: url("../src/assets/fonts/SpaceGrotesk-Regular.ttf");
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("../src/assets/fonts/Inter_24pt-Regular.ttf");
+}
+
+@theme {
+  --color-mainbg-dark: #0b0f1a;
+  --color-mainaccent-dark: #7c5cff;
+  --color-altaccent-dark: #00d4ff;
+  --color-highlightglow-dark: #ff4d9d; /* CTA glow behind button */
+  --color-maintext-dark: #e6e9f2;
+  --color-alttext-dark: #9aa4bf;
+
+  --font-spacegrotesk: SpaceGrotesk, "sans-serif";
+  --font-inter: Inter, "sans-serif";
+}
+
+.hover:hover{
+  transform: scale(105px);
+}
