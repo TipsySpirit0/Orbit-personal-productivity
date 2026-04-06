@@ -20,6 +20,14 @@ export default function Tasks() {
     pass();
   };
 
+  const moveTaskDown = (index) => {
+    pass();
+  };
+
+  const taskCompleted = (index) => {
+    pass();
+  }
+
   return (
     <div className="text-maintext-dark w-full m-7 flex flex-col gap-5">
       <div>
