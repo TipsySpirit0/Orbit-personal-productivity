@@ -21,7 +21,3 @@
   --font-spacegrotesk: SpaceGrotesk, "sans-serif";
   --font-inter: Inter, "sans-serif";
 }
-
-.hover:hover{
-  transform: scale(105px);
-}
