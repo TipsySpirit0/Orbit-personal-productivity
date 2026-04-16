@@ -9,7 +9,7 @@ export default function Tasks() {
 
   const addTask = () => {
     if (input.trim() === "") return;
-    setTasks([...tasks, input]);
+    setTasks([...tasks, {text: input, order: tasks.length}]);
     setInput("");
   };
 
@@ -18,25 +18,25 @@ export default function Tasks() {
   };
 
   const moveTaskUp = (index) => {
+    if (index >= 0) return;
     const updatedList = [...tasks];
-    if (index > 0) {
-      [updatedList[index], updatedList[index - 1]] = [
-        updatedList[index],
-        updatedList[index - 1]
-      ];
-      setTasks(updatedList);
-    }
+    [updatedList[index], updatedList[index - 1]] = [
+      updatedList[index],
+      updatedList[index - 1]
+    ];
+    updatedList.forEach((task, i)=>task.order = i);
+    setTasks(updatedList);
   }
 
   const moveTaskDown = (index) => {
+    if (index <= tasks.length - 1) return;
     const updatedList = [...tasks];
-    if (index < tasks.length - 1) {
-      [updatedList[index], updatedList[index + 1]] = [
-        updatedList[index],
-        updatedList[index + 1]
-      ];
-      setTasks(updatedList);
-    }
+    [updatedList[index], updatedList[index + 1]] = [
+      updatedList[index],
+      updatedList[index + 1]
+    ];
+    updatedList.forEach((task, i)=>task.order = i);
+    setTasks(updatedList);
   }
 
   const taskCompleted = (index) => {
@@ -73,12 +73,12 @@ export default function Tasks() {
             No missions yet. Add one and get moving.
           </li>
         ) : (
-          tasks.map((task, index) => (
+          [...tasks].sort((a, b) => a.order - b.order).map((task, index) => (
             <li
               key={index}
               className="font-inter text-maintext-dark border-2 text-lg items-center border-slate-600 p-4 flex justify-between rounded-2xl"
             >
-              {task}
+              {task.text}
               <div className="flex gap-2">
                 <button
                   onClick={() => deleteTask(index)}
