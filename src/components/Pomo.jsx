@@ -5,15 +5,15 @@ export default function Pomo() {
   const intervalRef = useRef(null);
 
   function startTimer() {
-    const interval = setInterval(() => {
+    intervalRef.current = setInterval(() => {
       settimeLeft((prevTimeLeft) => {
-        if (prevTimeLeft <= 0) {
-          clearInterval(intervalRef.current);
-          intervalRef.current = null;
-          return 0;
+        if(prevTimeLeft<=0){
+          clearInterval(intervalRef.current)
+          intervalRef.current =null
+          return 0
         }
-        return prevTimeLeft - 1;
-      });
+        return prevTimeLeft - 1});
+
     }, 1000);
   }
 
@@ -30,11 +30,25 @@ export default function Pomo() {
       <div className="border-2 h-11/12 border-slate-600 rounded-2xl p-4 flex flex-col gap-2">
         <div className="border-2 border-slate-600 rounded-2xl p-10 bg-altbg-dark flex flex-col items-center">
           <p className="text-alttext-dark">elapsed time</p>
-          <div className="text-9xl font-inter font-extrabold">
+          <div className="text-9xl font-inter font-extrabold text-mainaccent-dark">
             <span>{String(Math.floor(timeLeft / 60)).padStart(2, "0")}</span>
             <span>:</span>
             <span>{String(timeLeft % 60).padStart(2, "0")}</span>
           </div>
+        </div>
+        <div className="w-full p-3 flex gap-5">
+          <button
+            onClick={startTimer}
+            className="p-3 border-2 border-transparent rounded-2xl bg-mainaccent-dark w-full font-inter text-maintext-dark text-xl font-semibold"
+          >
+            Start
+          </button>
+          <button
+            onClick={stopTimer}
+            className="p-3 border-2 border-transparent rounded-2xl bg-mainaccent-dark w-full font-inter text-maintext-dark text-xl font-semibold"
+          >
+            Stop
+          </button>
         </div>
       </div>
     </div>
