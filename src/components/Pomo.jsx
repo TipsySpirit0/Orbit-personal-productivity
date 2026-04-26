@@ -4,6 +4,12 @@ export default function Pomo() {
   const [timeLeft, setTimeLeft] = useState(1500);
   const intervalRef = useRef(null);
 
+  const timers = [
+    { name: "Pomodoro", duration: 1500 },
+    { name: "Short Break", duration: 300 },
+    { name: "Long Break", duration: 900 },
+  ];
+
   function setTimer(seconds) {
     setTimeLeft(seconds);
   }
@@ -57,18 +63,17 @@ export default function Pomo() {
             Stop
           </button>
         </div>
-        <button
-          onClick={setTimer.bind(null, 300)}
-          className="p-3 border-2 border-transparent rounded-2xl bg-mainaccent-dark w-full font-inter text-maintext-dark text-xl font-semibold"
-        >
-          Break
-        </button>
-        <button
-          onClick={setTimer.bind(null, 1500)}
-          className="p-3 border-2 border-transparent rounded-2xl bg-mainaccent-dark w-full font-inter text-maintext-dark text-xl font-semibold"
-        >
-          Normal
-        </button>
+        <div className="p-3 bg-altbg-dark divide-y-2 divide-slate-600 border-2 border-slate-600 rounded-2xl">
+          {timers.map((timer) => (
+            <button
+              key={timer.name}
+              onClick={() => setTimer(timer.duration)}
+              className="p-3 w-full font-inter text-maintext-dark text-xl font-semibold"
+            >
+              {timer.name}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
