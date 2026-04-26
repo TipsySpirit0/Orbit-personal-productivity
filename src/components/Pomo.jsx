@@ -4,6 +4,10 @@ export default function Pomo() {
   const [timeLeft, setTimeLeft] = useState(1500);
   const intervalRef = useRef(null);
 
+  function setTimer(seconds) {
+    setTimeLeft(seconds);
+  }
+
   function startTimer() {
     if (intervalRef.current) return;
 
@@ -53,6 +57,18 @@ export default function Pomo() {
             Stop
           </button>
         </div>
+        <button
+          onClick={setTimer.bind(null, 300)}
+          className="p-3 border-2 border-transparent rounded-2xl bg-mainaccent-dark w-full font-inter text-maintext-dark text-xl font-semibold"
+        >
+          Break
+        </button>
+        <button
+          onClick={setTimer.bind(null, 1500)}
+          className="p-3 border-2 border-transparent rounded-2xl bg-mainaccent-dark w-full font-inter text-maintext-dark text-xl font-semibold"
+        >
+          Normal
+        </button>
       </div>
     </div>
   );
