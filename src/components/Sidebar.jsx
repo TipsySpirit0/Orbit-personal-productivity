@@ -17,7 +17,7 @@ export default function Sidebar() {
           Your productivity, in orbit
         </p>
       </div>
-      <nav className="flex flex-col gap-4 py-5 px-4 text-lg h-full">
+      <nav className="flex flex-col gap-3 py-5 px-4 text-[20px] h-full">
         <NavLink
           to="/"
           className={({ isActive }) =>
@@ -51,7 +51,7 @@ export default function Sidebar() {
             </svg>
           </div>
           Home
-        </NavLink> 
+        </NavLink>
         <NavLink
           to="/tasks"
           className={({ isActive }) =>

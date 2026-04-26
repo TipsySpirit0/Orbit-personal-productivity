@@ -18,26 +18,26 @@ export default function Tasks() {
   };
 
   const moveTaskUp = (index) => {
-    if (index >= 0) return;
+    if (index <= 0) return; // Only move if not the first item
     const updatedList = [...tasks];
-    [updatedList[index], updatedList[index - 1]] = [
+    [updatedList[index - 1], updatedList[index]] = [
       updatedList[index],
       updatedList[index - 1]
     ];
-    updatedList.forEach((task, i)=>task.order = i);
+    updatedList.forEach((task, i) => task.order = i);
     setTasks(updatedList);
-  }
-
+  };
+  
   const moveTaskDown = (index) => {
-    if (index <= tasks.length - 1) return;
+    if (index >= tasks.length - 1) return; // Only move if not the last item
     const updatedList = [...tasks];
     [updatedList[index], updatedList[index + 1]] = [
-      updatedList[index],
-      updatedList[index + 1]
+      updatedList[index + 1],
+      updatedList[index]
     ];
-    updatedList.forEach((task, i)=>task.order = i);
+    updatedList.forEach((task, i) => task.order = i);
     setTasks(updatedList);
-  }
+  };
 
   const taskCompleted = (index) => {
     pass();

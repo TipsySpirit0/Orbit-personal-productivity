@@ -1,24 +1,27 @@
 import { useRef, useState } from "react";
 
 export default function Pomo() {
-  const [timeLeft, settimeLeft] = useState(1500);
+  const [timeLeft, setTimeLeft] = useState(1500);
   const intervalRef = useRef(null);
 
   function startTimer() {
-    intervalRef.current = setInterval(() => {
-      settimeLeft((prevTimeLeft) => {
-        if(prevTimeLeft<=0){
-          clearInterval(intervalRef.current)
-          intervalRef.current =null
-          return 0
-        }
-        return prevTimeLeft - 1});
+    if (intervalRef.current) return;
 
+    intervalRef.current = setInterval(() => {
+      setTimeLeft((prevTimeLeft) => {
+        if (prevTimeLeft <= 0) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+          return 0;
+        }
+        return prevTimeLeft - 1;
+      });
     }, 1000);
   }
 
   function stopTimer() {
     clearInterval(intervalRef.current);
+    intervalRef.current = null;
   }
 
   return (
@@ -36,7 +39,7 @@ export default function Pomo() {
             <span>{String(timeLeft % 60).padStart(2, "0")}</span>
           </div>
         </div>
-        <div className="w-full p-3 flex gap-5">
+        <div className="w-full py-3 flex gap-5">
           <button
             onClick={startTimer}
             className="p-3 border-2 border-transparent rounded-2xl bg-mainaccent-dark w-full font-inter text-maintext-dark text-xl font-semibold"
